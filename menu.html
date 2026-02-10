@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vite & Gourmand | Menus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body id="page-menu">
+    <header id="site-header">
+      <div class="header-container">
+        <a id="logo" href="index.html" aria-label="Retour à l’accueil"
+          >Vite & Gourmand</a
+        >
+
+        <nav id="main-nav" aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Accueil</a></li>
+            <li><a class="nav-link is-active" href="menu.html">Menus</a></li>
+            <li><a class="nav-link" href="connexion.html">Connexion</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="menu-page">
+      <!-- NAV retour/suivant entre pages -->
+      <nav class="pager" aria-label="Navigation de page">
+        <a class="pager-prev" href="index.html">← Retour Accueil</a>
+        <a class="pager-next" href="connexion.html">Suivant → Connexion</a>
+      </nav>
+
+      <section id="menu-overview" class="section">
+        <div class="section-container">
+          <h1>Nos menus</h1>
+          <p class="lead">
+            Vue globale : choisissez un menu, puis descendez à la section
+            correspondante. (Filtres dynamiques ajoutés en JavaScript ensuite.)
+          </p>
+
+          <!-- FILTRES -->
+          <form
+            id="menu-filters"
+            class="filters"
+            action="#"
+            method="get"
+            data-js="filters"
+          >
+            <fieldset>
+              <legend>Filtres</legend>
+
+              <div class="filters-grid">
+                <div class="field">
+                  <label for="filter-max-price">Prix max (€)</label>
+                  <input
+                    type="number"
+                    id="filter-max-price"
+                    name="maxPrice"
+                    min="0"
+                    step="0.5"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="filter-price-range">Fourchette</label>
+                  <select id="filter-price-range" name="priceRange">
+                    <option value="">Toutes</option>
+                    <option value="0-10">0 à 10€</option>
+                    <option value="10-20">10 à 20€</option>
+                    <option value="20-50">20 à 50€</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="filter-theme">Thème</label>
+                  <select id="filter-theme" name="theme">
+                    <option value="">Tous</option>
+                    <option value="street-food">Street food</option>
+                    <option value="event">Événementiel</option>
+                    <option value="mariage">Mariage</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="filter-diet">Régime</label>
+                  <select id="filter-diet" name="diet">
+                    <option value="">Tous</option>
+                    <option value="classic">Classique</option>
+                    <option value="veggie">Veggie</option>
+                    <option value="halal-friendly"
+                      >Option halal-friendly</option
+                    >
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="filter-min-persons">Personnes min</label>
+                  <input
+                    type="number"
+                    id="filter-min-persons"
+                    name="minPersons"
+                    min="1"
+                    step="1"
+                  />
+                </div>
+              </div>
+
+              <!-- Boutons réels -->
+              <div class="filters-actions">
+                <button type="reset" id="btn-reset-filters" class="btn"
+                  >Réinitialiser</button
+                >
+                <a class="btn btn-cta" href="#menu-list"
+                  >Voir les menus disponibles</a
+                >
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE GLOBALE DES MENUS-->
+      <section id="menu-list" class="section">
+        <div class="section-container">
+          <h2>Vue globale</h2>
+
+          <div class="cards-container" data-js="menuCards">
+            
+
+            <article
+              class="card card-menu"
+              data-theme="street-food"
+              data-diet="classic"
+              data-min-persons="1"
+              data-price="12"
+            >
+              <h3>Burgers</h3>
+              <p>Nos burgers signature + frites. Options sauces et veggie.</p>
+              <p><strong>Min :</strong> 1 personne</p>
+              <p><strong>À partir de :</strong> 8€</p>
+              <a class="btn btn-centered" href="#category-burgers"
+                >Voir le menu</a
+              >
+            </article>
+
+            <article
+              class="card card-menu"
+              data-theme="street-food"
+              data-diet="classic"
+              data-min-persons="1"
+              data-price="10"
+            >
+              <h3>Wraps</h3>
+              <p>Wraps frais : poulet, bœuf, veggie, falafel.</p>
+              <p><strong>Min :</strong> 1 personne</p>
+              <p><strong>À partir de :</strong> 6,50€</p>
+              <a class="btn btn-centered" href="#category-wraps"
+                >Voir le menu</a
+              >
+            </article>
+
+            <article
+              class="card card-menu"
+              data-theme="street-food"
+              data-diet="classic"
+              data-min-persons="1"
+              data-price="5"
+            >
+              <h3>Boissons</h3>
+              <p>Softs, jus, café/thé, milkshakes.</p>
+              <p><strong>Min :</strong> 1 personne</p>
+              <p><strong>À partir de :</strong> 2€</p>
+              <a class="btn btn-centered" href="#category-drinks"
+                >Voir le menu</a
+              >
+            </article>
+
+            <article
+              class="card card-menu"
+              data-theme="event"
+              data-diet="classic"
+              data-min-persons="10"
+              data-price="180"
+            >
+              <h3>Menu événementiel</h3>
+              <p
+                >Anniversaires, entreprises, privatisations : formats simples et
+                efficaces.</p
+              >
+              <p><strong>Min :</strong> 10 personnes</p>
+              <p><strong>À partir de :</strong> 180€</p>
+              <a class="btn btn-centered" href="#menu-event">Voir le menu</a>
+            </article>
+
+            <article
+              class="card card-menu"
+              data-theme="mariage"
+              data-diet="classic"
+              data-min-persons="30"
+              data-price="890"
+            >
+              <h3>Menu Mariage</h3>
+              <p
+                >Buffet street food & catering : une offre mariage claire,
+                ECF-compatible.</p
+              >
+              <p><strong>Min :</strong> 30 personnes</p>
+              <p><strong>À partir de :</strong> 890€</p>
+              <a class="btn btn-centered" href="#menu-mariage">Voir le menu</a>
+            </article>
+          </div>
+
+          <!-- Flèches section -->
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#category-burgers">↓ Aller aux Burgers</a>
+            <a class="btn" href="#menu-event">↓ Aller à l’Événementiel</a>
+          </nav>
+        </div>
+      </section>
+
+
+      
+      
+
+      <!-- BURGERS -->
+      <section
+        id="category-burgers"
+        class="section menu-category"
+        data-category="burgers"
+      >
+        <div class="section-container">
+          <h2>Burgers</h2>
+          <p
+            > un prix, une description,
+            et un lien réel vers commande/devis.</p
+          >
+
+          <div class="cards-container">
+            <article
+              class="card menu-card"
+              data-item="burger-01"
+              data-price="8.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-01.jpg"
+                alt="Burger Classique"
+                loading="lazy"
+              />
+              <h3>Burger Classique</h3>
+              <p>Steak, cheddar, salade, tomate, sauce maison.</p>
+              <p class="price">8€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-classique"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-02"
+              data-price="8.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-02.jpg"
+                alt="Burger Cheese"
+                loading="lazy"
+              />
+              <h3>Burger Cheese</h3>
+              <p>Double fromage, cornichons, oignons, sauce douce.</p>
+              <p class="price">8,50€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-cheese"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-03"
+              data-price="9.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-03.jpg"
+                alt="Burger Bacon"
+                loading="lazy"
+              />
+              <h3>Burger Bacon</h3>
+              <p>Bacon grillé, cheddar, salade, sauce smoky.</p>
+              <p class="price">9€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-bacon"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-04"
+              data-price="9.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-04.jpg"
+                alt="Burger BBQ"
+                loading="lazy"
+              />
+              <h3>Burger BBQ</h3>
+              <p>Oignons frits, cheddar, sauce barbecue.</p>
+              <p class="price">9€</p>
+              <a class="btn" href="contact.html#commande" data-add="burger-bbq"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-05"
+              data-price="8.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-05.jpg"
+                alt="Burger Chicken"
+                loading="lazy"
+              />
+              <h3>Burger Chicken</h3>
+              <p>Poulet croustillant, salade, sauce légère.</p>
+              <p class="price">8,50€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-chicken"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-06"
+              data-price="9.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-06.jpg"
+                alt="Burger Fish"
+                loading="lazy"
+              />
+              <h3>Burger Fish</h3>
+              <p>Filet pané, salade, sauce citronnée.</p>
+              <p class="price">9€</p>
+              <a class="btn" href="contact.html#commande" data-add="burger-fish"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-07"
+              data-price="9.0"
+              data-diet="veggie"
+            >
+              <img
+                src="img/menu/burgers/burger-07.jpg"
+                alt="Burger Veggie"
+                loading="lazy"
+              />
+              <h3>Burger Veggie</h3>
+              <p>Galette veggie, crudités, sauce yaourt.</p>
+              <p class="price">9€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-veggie"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-08"
+              data-price="10.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-08.jpg"
+                alt="Burger Double"
+                loading="lazy"
+              />
+              <h3>Burger Double</h3>
+              <p>Double steak, cheddar, oignons, sauce maison.</p>
+              <p class="price">10€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-double"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-09"
+              data-price="9.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-09.jpg"
+                alt="Burger Spicy"
+                loading="lazy"
+              />
+              <h3>Burger Spicy</h3>
+              <p>Épices douces, sauce relevée, crudités.</p>
+              <p class="price">9€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-spicy"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="burger-10"
+              data-price="11.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/burgers/burger-10.jpg"
+                alt="Burger Gourmet"
+                loading="lazy"
+              />
+              <h3>Burger Gourmet</h3>
+              <p>Fromage affiné, oignons confits, sauce premium.</p>
+              <p class="price">11€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="burger-gourmet"
+                >Commander / devis</a
+              >
+            </article>
+          </div>
+
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#menu-list">↑ Retour vue globale</a>
+            <a class="btn" href="#category-wraps">Suivant → Wraps</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- WRAPS-->
+      <section
+        id="category-wraps"
+        class="section menu-category"
+        data-category="wraps"
+      >
+        <div class="section-container">
+          <h2>Wraps</h2>
+          <p>8 recettes — frais, rapides, et faciles à emporter.</p>
+
+          <div class="cards-container">
+            <article
+              class="card menu-card"
+              data-item="wrap-01"
+              data-price="7.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-01.jpg"
+                alt="Wrap Poulet"
+                loading="lazy"
+              />
+              <h3>Wrap Poulet</h3>
+              <p>Poulet, salade, tomates, sauce légère.</p>
+              <p class="price">7€</p>
+              <a class="btn" href="contact.html#commande" data-add="wrap-poulet"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-02"
+              data-price="7.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-02.jpg"
+                alt="Wrap Bœuf"
+                loading="lazy"
+              />
+              <h3>Wrap Bœuf</h3>
+              <p>Bœuf, oignons, sauce douce, crudités.</p>
+              <p class="price">7,50€</p>
+              <a class="btn" href="contact.html#commande" data-add="wrap-boeuf"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-03"
+              data-price="7.0"
+              data-diet="veggie"
+            >
+              <img
+                src="img/menu/wraps/wrap-03.jpg"
+                alt="Wrap Veggie"
+                loading="lazy"
+              />
+              <h3>Wrap Veggie</h3>
+              <p>Légumes grillés, salade, sauce yaourt.</p>
+              <p class="price">7€</p>
+              <a class="btn" href="contact.html#commande" data-add="wrap-veggie"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-04"
+              data-price="7.0"
+              data-diet="veggie"
+            >
+              <img
+                src="img/menu/wraps/wrap-04.jpg"
+                alt="Wrap Falafel"
+                loading="lazy"
+              />
+              <h3>Wrap Falafel</h3>
+              <p>Falafels, crudités, sauce tahini.</p>
+              <p class="price">7€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="wrap-falafel"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-05"
+              data-price="6.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-05.jpg"
+                alt="Wrap Fromage"
+                loading="lazy"
+              />
+              <h3>Wrap Fromage</h3>
+              <p>Fromage, salade, tomates, sauce douce.</p>
+              <p class="price">6,50€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="wrap-fromage"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-06"
+              data-price="7.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-06.jpg"
+                alt="Wrap Thon"
+                loading="lazy"
+              />
+              <h3>Wrap Thon</h3>
+              <p>Thon, salade, maïs, sauce citronnée.</p>
+              <p class="price">7,50€</p>
+              <a class="btn" href="contact.html#commande" data-add="wrap-thon"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-07"
+              data-price="7.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-07.jpg"
+                alt="Wrap Spicy"
+                loading="lazy"
+              />
+              <h3>Wrap Spicy</h3>
+              <p>Poulet, sauce relevée, crudités.</p>
+              <p class="price">7€</p>
+              <a class="btn" href="contact.html#commande" data-add="wrap-spicy"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="wrap-08"
+              data-price="8.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/wraps/wrap-08.jpg"
+                alt="Wrap Gourmet"
+                loading="lazy"
+              />
+              <h3>Wrap Gourmet</h3>
+              <p>Recette premium, sauce maison, crudités.</p>
+              <p class="price">8€</p>
+              <a
+                class="btn"
+                href="contact.html#commande"
+                data-add="wrap-gourmet"
+                >Commander / devis</a
+              >
+            </article>
+          </div>
+
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#category-burgers">← Retour Burgers</a>
+            <a class="btn" href="#category-drinks">Suivant → Boissons</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- BOISSONS -->
+      <section
+        id="category-drinks"
+        class="section menu-category"
+        data-category="drinks"
+      >
+        <div class="section-container">
+          <h2>Boissons</h2>
+          <p>6 choix — softs, jus, café/thé.</p>
+
+          <div class="cards-container">
+            <article
+              class="card menu-card"
+              data-item="drink-01"
+              data-price="2.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-01.jpg"
+                alt="Eau"
+                loading="lazy"
+              />
+              <h3>Eau</h3>
+              <p>Plate ou pétillante.</p>
+              <p class="price">2€</p>
+              <a class="btn" href="contact.html#commande" data-add="eau"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="drink-02"
+              data-price="2.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-02.jpg"
+                alt="Soda Cola"
+                loading="lazy"
+              />
+              <h3>Soda Cola</h3>
+              <p>Servi bien frais.</p>
+              <p class="price">2,50€</p>
+              <a class="btn" href="contact.html#commande" data-add="cola"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="drink-03"
+              data-price="2.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-03.jpg"
+                alt="Soda Orange"
+                loading="lazy"
+              />
+              <h3>Soda Orange</h3>
+              <p>Servi bien frais.</p>
+              <p class="price">2,50€</p>
+              <a class="btn" href="contact.html#commande" data-add="orange"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="drink-04"
+              data-price="2.5"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-04.jpg"
+                alt="Ice Tea"
+                loading="lazy"
+              />
+              <h3>Ice Tea</h3>
+              <p>Goût pêche / citron.</p>
+              <p class="price">2,50€</p>
+              <a class="btn" href="contact.html#commande" data-add="ice-tea"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="drink-05"
+              data-price="3.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-05.jpg"
+                alt="Jus de pomme"
+                loading="lazy"
+              />
+              <h3>Jus de pomme</h3>
+              <p>Pur jus.</p>
+              <p class="price">3€</p>
+              <a class="btn" href="contact.html#commande" data-add="jus-pomme"
+                >Commander / devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="drink-06"
+              data-price="2.0"
+              data-diet="classic"
+            >
+              <img
+                src="img/menu/drinks/drink-06.jpg"
+                alt="Café"
+                loading="lazy"
+              />
+              <h3>Café</h3>
+              <p>Expresso.</p>
+              <p class="price">2€</p>
+              <a class="btn" href="contact.html#commande" data-add="cafe"
+                >Commander / devis</a
+              >
+            </article>
+          </div>
+
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#category-wraps">← Retour Wraps</a>
+            <a class="btn" href="#menu-event">Suivant → Événementiel</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ÉVÉNEMENTIE -->
+      <section
+        id="menu-event"
+        class="section menu-category"
+        data-category="event"
+      >
+        <div class="section-container">
+          <h2>Menu événementiel</h2>
+          <p
+            >Offre dédiée (anniversaires, entreprises, food truck).</p
+          >
+
+          <div class="cards-container">
+            <article
+              class="card menu-card"
+              data-item="event-01"
+              data-min-persons="10"
+              data-price="180"
+            >
+              <img
+                src="img/event/event-01.jpg"
+                alt="Événement street food"
+                loading="lazy"
+              />
+              <h3>Formule Anniversaire</h3>
+              <p>Burgers + frites + boissons (format convivial).</p>
+              <p class="price">À partir de 180€</p>
+              <a class="btn" href="contact.html#devis-event"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="event-02"
+              data-min-persons="15"
+              data-price="260"
+            >
+              <img
+                src="img/event/event-02.jpg"
+                alt="Food truck pour événement"
+                loading="lazy"
+              />
+              <h3>Formule Entreprise</h3>
+              <p>Wraps + boissons (format midi pro).</p>
+              <p class="price">À partir de 260€</p>
+              <a class="btn" href="contact.html#devis-event"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="event-03"
+              data-min-persons="20"
+              data-price="420"
+            >
+              <img
+                src="img/event/event-03.jpg"
+                alt="Catering street food"
+                loading="lazy"
+              />
+              <h3>Formule Catering</h3>
+              <p>Buffet street food (service simplifié).</p>
+              <p class="price">À partir de 420€</p>
+              <a class="btn" href="contact.html#devis-event"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="event-04"
+              data-min-persons="30"
+              data-price="650"
+            >
+              <img
+                src="img/event/event-04.jpg"
+                alt="Soirée street food"
+                loading="lazy"
+              />
+              <h3>Privatisation</h3>
+              <p>Offre sur mesure selon votre événement.</p>
+              <p class="price">À partir de 650€</p>
+              <a class="btn" href="contact.html#devis-event"
+                >Demander un devis</a
+              >
+            </article>
+          </div>
+
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#category-drinks">← Retour Boissons</a>
+            <a class="btn" href="#menu-mariage">Suivant → Menu Mariage</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- MARIAGE -->
+      <section
+        id="menu-mariage"
+        class="section menu-category"
+        data-category="mariage"
+      >
+        <div class="section-container">
+          <h2>Menu Mariage</h2>
+          <p
+            >Offre mariage (buffet street food & catering) — 10 images — sans
+            complexifier le site.</p
+          >
+
+          <div class="cards-container">
+            <!-- mariage -->
+            <article
+              class="card menu-card"
+              data-item="mariage-01"
+              data-min-persons="30"
+              data-price="890"
+            >
+              <img
+                src="img/event/mariage/mariage-01.jpg"
+                alt="Menu mariage - buffet 1"
+                loading="lazy"
+              />
+              <h3>Buffet Street Food 1</h3>
+              <p>Assortiment burgers & wraps + boissons.</p>
+              <p class="price">À partir de 890€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-02"
+              data-min-persons="30"
+              data-price="890"
+            >
+              <img
+                src="img/event/mariage/mariage-02.jpg"
+                alt="Menu mariage - buffet 2"
+                loading="lazy"
+              />
+              <h3>Buffet Street Food 2</h3>
+              <p>Options veggie + sauces au choix.</p>
+              <p class="price">À partir de 890€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-03"
+              data-min-persons="40"
+              data-price="1090"
+            >
+              <img
+                src="img/event/mariage/mariage-03.jpg"
+                alt="Menu mariage - buffet 3"
+                loading="lazy"
+              />
+              <h3>Catering 1</h3>
+              <p>Buffet + service simplifié.</p>
+              <p class="price">À partir de 1 090€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-04"
+              data-min-persons="40"
+              data-price="1090"
+            >
+              <img
+                src="img/event/mariage/mariage-04.jpg"
+                alt="Menu mariage - buffet 4"
+                loading="lazy"
+              />
+              <h3>Catering 2</h3>
+              <p>Format adaptable selon lieu.</p>
+              <p class="price">À partir de 1 090€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-05"
+              data-min-persons="50"
+              data-price="1390"
+            >
+              <img
+                src="img/event/mariage/mariage-05.jpg"
+                alt="Menu mariage - buffet 5"
+                loading="lazy"
+              />
+              <h3>Prestige 1</h3>
+              <p>Plus de variété + options premium.</p>
+              <p class="price">À partir de 1 390€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-06"
+              data-min-persons="50"
+              data-price="1390"
+            >
+              <img
+                src="img/event/mariage/mariage-06.jpg"
+                alt="Menu mariage - buffet 6"
+                loading="lazy"
+              />
+              <h3>Prestige 2</h3>
+              <p>Recettes personnalisables.</p>
+              <p class="price">À partir de 1 390€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-07"
+              data-min-persons="60"
+              data-price="1690"
+            >
+              <img
+                src="img/event/mariage/mariage-07.jpg"
+                alt="Menu mariage - buffet 7"
+                loading="lazy"
+              />
+              <h3>Grand Mariage 1</h3>
+              <p>Grand volume + gestion logistique.</p>
+              <p class="price">À partir de 1 690€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-08"
+              data-min-persons="60"
+              data-price="1690"
+            >
+              <img
+                src="img/event/mariage/mariage-08.jpg"
+                alt="Menu mariage - buffet 8"
+                loading="lazy"
+              />
+              <h3>Grand Mariage 2</h3>
+              <p>Service renforcé selon besoin.</p>
+              <p class="price">À partir de 1 690€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-09"
+              data-min-persons="80"
+              data-price="2190"
+            >
+              <img
+                src="img/event/mariage/mariage-09.jpg"
+                alt="Menu mariage - buffet 9"
+                loading="lazy"
+              />
+              <h3>Sur-mesure 1</h3>
+              <p>Offre personnalisée (devis détaillé).</p>
+              <p class="price">À partir de 2 190€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+
+            <article
+              class="card menu-card"
+              data-item="mariage-10"
+              data-min-persons="80"
+              data-price="2190"
+            >
+              <img
+                src="img/event/mariage/mariage-10.jpg"
+                alt="Menu mariage - buffet 10"
+                loading="lazy"
+              />
+              <h3>Sur-mesure 2</h3>
+              <p>Adapté au lieu et au nombre d’invités.</p>
+              <p class="price">À partir de 2 190€</p>
+              <a class="btn" href="contact.html#devis-mariage"
+                >Demander un devis</a
+              >
+            </article>
+          </div>
+
+          <nav class="section-pager" aria-label="Navigation des sections">
+            <a class="btn" href="#menu-event">← Retour Événementiel</a>
+            <a class="btn" href="#menu-list">↑ Retour vue globale</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer">
+      <div class="footer-container">
+        <section class="footer-section footer-brand">
+          <h2>Vite & Gourmand</h2>
+          <p>Manger vite, manger bon.</p>
+        </section>
+
+        <section class="footer-section footer-hours">
+          <h3>Horaires</h3>
+          <ul class="hours-list">
+            <li>Lun : 11h–22h</li
+            ><li>Mar : 11h–22h</li
+            ><li>Mer : 11h–22h</li>
+            <li>Jeu : 11h–22h</li
+            ><li>Ven : 11h–23h</li
+            ><li>Sam : 11h–23h</li
+            ><li>Dim : 18h–22h</li>
+          </ul>
+          <a class="footer-link" href="contact.html#infos">Adresse & contact</a>
+        </section>
+
+        <section class="footer-section footer-links">
+          <h3>Liens</h3>
+          <ul class="footer-nav">
+            <li><a class="footer-link" href="index.html">Accueil</a></li>
+            <li><a class="footer-link" href="connexion.html">Connexion</a></li>
+            <li
+              ><a class="footer-link" href="contact.html#mentions-legales"
+                >Mentions légales</a
+              ></li
+            >
+            <li><a class="footer-link" href="contact.html#cgv">CGV</a></li>
+          </ul>
+        </section>
+
+        <section class="footer-section footer-social">
+          <h3>Réseaux</h3>
+          <ul class="social-list">
+            <li
+              ><a
+                class="footer-link"
+                href="https://x.com/"
+                target="_blank"
+                rel="noopener"
+                >X</a
+              ></li
+            >
+            <li
+              ><a
+                class="footer-link"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              ></li
+            >
+            <li
+              ><a
+                class="footer-link"
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              ></li
+            >
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 propulsé par Fast Dev</p>
+      </div>
+    </footer>
+  </body>
+</html>

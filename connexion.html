@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Vite & Gourmand | Connexion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body id="page-login">
+
+<header id="site-header">
+<div class="header-container">
+<a id="logo" href="index.html">Vite & Gourmand</a>
+
+<nav id="main-nav" aria-label="Navigation principale">
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Accueil</a></li>
+<li><a class="nav-link" href="menu.html">Menus</a></li>
+<li><a class="nav-link is-active" href="connexion.html">Connexion</a></li>
+<li><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="login-page" class="section">
+<div class="section-container">
+<h1>Connexion</h1>
+<p class="lead">Accès client (préparation pour fonctionnalités futures).</p>
+
+<!-- Formulaire réel (action "#" pour ECF, JS/Back plus tard) -->
+<form id="login-form" action="#" method="post" data-js="loginForm" novalidate>
+<div class="field">
+<label for="login-email">Email</label>
+<input type="email" id="login-email" name="email" autocomplete="email" required />
+</div>
+
+<div class="field">
+<label for="login-password">Mot de passe</label>
+<input type="password" id="login-password" name="password" autocomplete="current-password" required />
+</div>
+
+<button class="btn btn-cta" type="submit" id="btn-login">Se connecter</button>
+
+<!-- Liens réels -->
+<p class="muted">
+Pas de compte ? <a href="contact.html#commande">Contactez-nous</a> pour une demande.
+</p>
+</form>
+
+<nav class="pager" aria-label="Navigation de page">
+<a class="pager-prev" href="menu.html">← Retour Menus</a>
+<a class="pager-next" href="contact.html">Suivant → Contact</a>
+</nav>
+</div>
+</main>
+
+<footer id="site-footer">
+<div class="footer-container">
+<section class="footer-section footer-brand">
+<h2>Vite & Gourmand</h2>
+<p>Manger vite, manger bon.</p>
+</section>
+
+<section class="footer-section footer-hours">
+<h3>Horaires</h3>
+<ul class="hours-list">
+<li>Lun : 11h–22h</li><li>Mar : 11h–22h</li><li>Mer : 11h–22h</li>
+<li>Jeu : 11h–22h</li><li>Ven : 11h–23h</li><li>Sam : 11h–23h</li><li>Dim : 18h–22h</li>
+</ul>
+<a class="footer-link" href="contact.html#infos">Adresse & contact</a>
+</section>
+
+<section class="footer-section footer-links">
+<h3>Liens</h3>
+<ul class="footer-nav">
+<li><a class="footer-link" href="index.html">Accueil</a></li>
+<li><a class="footer-link" href="menu.html">Menus</a></li>
+<li><a class="footer-link" href="contact.html#mentions-legales">Mentions légales</a></li>
+<li><a class="footer-link" href="contact.html#cgv">CGV</a></li>
+</ul>
+</section>
+
+<section class="footer-section footer-social">
+<h3>Réseaux</h3>
+<ul class="social-list">
+<li><a class="footer-link" href="https://x.com/" target="_blank" rel="noopener">X</a></li>
+<li><a class="footer-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+<li><a class="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+</ul>
+</section>
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 propulsé par Fast Dev</p>
+</div>
+</footer>
+
+</body>
+</html>
