@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vite & Gourmand | Accueil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body id="page-home">
+    <header id="site-header">
+      <div class="header-container">
+        <a id="logo" href="index.html" aria-label="Retour à l’accueil"
+          >Vite & Gourmand</a
+        >
+
+        <nav id="main-nav" aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="index.html">Accueil</a></li>
+            <li><a class="nav-link" href="menu.html">Menus</a></li>
+            <li><a class="nav-link" href="connexion.html">Connexion</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section id="hero" class="section">
+        <div class="section-container">
+          <h1>Vite & Gourmand</h1>
+          <p class="lead"
+            >Street-food à la française : rapide, gourmand, et fait avec
+            soin.</p
+          >
+
+          <!-- CTA  -->
+          <a class="btn btn-cta" href="menu.html#menu-overview"
+            >Voir les menus</a
+          >
+
+          <!-- Navigation retour/suivant  -->
+          <nav class="pager" aria-label="Navigation de page">
+            <a class="pager-next" href="menu.html">Suivant → Menus</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team" class="section">
+        <div class="section-container">
+          <h2>Notre équipe</h2>
+
+          <div class="team-container">
+            <img
+              src="img/team/team-01.jpg"
+              alt="Un homme et une femme travaillant en cuisine, représentant l’équipe Vite & Gourmand"
+              loading="lazy"
+            />
+            <div class="team-text">
+              <p>
+                Une équipe humaine et organisée : préparation, service et
+                hygiène sont au cœur de notre quotidien. Notre objectif : vous
+                servir vite, sans sacrifier la qualité.
+              </p>
+              <a class="btn" href="contact.html#infos"
+                >Nous trouver & horaires</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCEPT -->
+      <section id="concept" class="section">
+        <div class="section-container">
+          <h2>Notre concept</h2>
+          <p>
+            Burgers, wraps et boissons : une carte courte, efficace, et pensée
+            pour tous (options veggie, choix de sauces, et formats adaptés).
+          </p>
+          <a class="btn" href="menu.html#category-burgers"
+            >Découvrir les burgers</a
+          >
+        </div>
+      </section>
+
+      <!-- AVIS CLIENTS -->
+      <section id="reviews" class="section">
+        <div class="section-container">
+          <h2>Avis clients</h2>
+
+          <div class="cards-container">
+            <article class="card card-review" data-rating="5">
+              <h3>★★★★★</h3>
+              <p
+                >“Rapide, chaud, et super bon. Le burger est vraiment
+                généreux.”</p
+              >
+              <p class="muted">— Camille</p>
+            </article>
+
+            <article class="card card-review" data-rating="4">
+              <h3>★★★★☆</h3>
+              <p>“Wrap très frais, service efficace. Parfait le midi.”</p>
+              <p class="muted">— Pedro</p>
+            </article>
+
+            <article class="card card-review" data-rating="5">
+              <h3>★★★★★</h3>
+              <p
+                >“Ambiance cool, équipe sympa, et menu événementiel top pour
+                notre soirée.”</p
+              >
+              <p class="muted">— Clara</p>
+            </article>
+          </div>
+
+          <a class="btn btn-cta" href="contact.html#commande"
+            >Commander / demander un devis</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer commun -->
+    <footer id="site-footer">
+      <div class="footer-container">
+        <section class="footer-section footer-brand">
+          <h2>Vite & Gourmand</h2>
+          <p>Manger vite, manger bon.</p>
+        </section>
+
+        <section class="footer-section footer-hours">
+          <h3>Horaires</h3>
+          <ul class="hours-list">
+            <li>Lun : 11h–22h</li>
+            <li>Mar : 11h–22h</li>
+            <li>Mer : 11h–22h</li>
+            <li>Jeu : 11h–22h</li>
+            <li>Ven : 11h–23h</li>
+            <li>Sam : 11h–23h</li>
+            <li>Dim : 18h–22h</li>
+          </ul>
+          <a class="footer-link" href="contact.html#infos">Adresse & contact</a>
+        </section>
+
+        <section class="footer-section footer-links">
+          <h3>Liens</h3>
+          <ul class="footer-nav">
+            <li><a class="footer-link" href="menu.html">Menus</a></li>
+            <li><a class="footer-link" href="connexion.html">Connexion</a></li>
+            <li
+              ><a class="footer-link" href="contact.html#mentions-legales"
+                >Mentions légales</a
+              ></li
+            >
+            <li><a class="footer-link" href="contact.html#cgv">CGV</a></li>
+          </ul>
+        </section>
+
+        <section class="footer-section footer-social">
+          <h3>Réseaux</h3>
+          <ul class="social-list">
+            <li
+              ><a
+                class="footer-link"
+                href="https://x.com/"
+                target="_blank"
+                rel="noopener"
+                >X</a
+              ></li
+            >
+            <li
+              ><a
+                class="footer-link"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              ></li
+            >
+            <li
+              ><a
+                class="footer-link"
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              ></li
+            >
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 propulsé par Fast Dev</p>
+      </div>
+    </footer>
+  </body>
+</html>
