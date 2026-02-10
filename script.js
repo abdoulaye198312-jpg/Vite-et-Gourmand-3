@@ -150,3 +150,77 @@ window.location.href = "menu.html";
 }, 600);
 });
 }
+
+(() => {
+const container = document.querySelector(".cards-container");
+if (!container) return;
+
+const cards = Array.from(container.querySelectorAll(".card-menu"));
+
+const priceMax = document.querySelector("#filter-price-max");
+const range = document.querySelector("#filter-range");
+const theme = document.querySelector("#filter-theme");
+const diet = document.querySelector("#filter-diet");
+const persons = document.querySelector("#filter-min-persons");
+const reset = document.querySelector("#filters-reset");
+const count = document.querySelector("#menu-count");
+
+const parseRange = (v) => {
+if (!v || v === "all") return null;
+if (v.includes("+")) return { min: Number(v.replace("+", "")), max: Infinity };
+const [a, b] = v.split("-").map((n) => Number(n));
+return { min: a, max: b };
+};
+
+const getVal = (el) => (el ? el.value : null);
+
+const apply = () => {
+const max = Number(getVal(priceMax));
+const r = parseRange(getVal(range));
+const t = (getVal(theme) || "all").toLowerCase();
+const d = (getVal(diet) || "all").toLowerCase();
+const p = Number(getVal(persons));
+
+let shown = 0;
+
+cards.forEach((card) => {
+const cTheme = (card.dataset.theme || "").toLowerCase();
+const cDiet = (card.dataset.diet || "").toLowerCase();
+const cPrice = Number(card.dataset.price || "0");
+const cMin = Number(card.dataset.minPersons || "0");
+
+let ok = true;
+
+if (Number.isFinite(max) && max > 0 && cPrice > max) ok = false;
+if (r && (cPrice < r.min || cPrice > r.max)) ok = false;
+if (t !== "all" && cTheme !== t) ok = false;
+if (d !== "all" && cDiet !== d) ok = false;
+if (Number.isFinite(p) && p > 0 && cMin < p) ok = false;
+
+card.style.display = ok ? "" : "none";
+if (ok) shown += 1;
+});
+
+if (count) count.textContent = String(shown);
+};
+
+[priceMax, range, theme, diet, persons].filter(Boolean).forEach((el) => {
+el.addEventListener("input", apply);
+el.addEventListener("change", apply);
+});
+
+if (reset) {
+reset.addEventListener("click", (e) => {
+e.preventDefault();
+if (priceMax) priceMax.value = "";
+if (range) range.value = "all";
+if (theme) theme.value = "all";
+if (diet) diet.value = "all";
+if (persons) persons.value = "";
+apply();
+});
+}
+
+apply();
+})();
+
